@@ -1,0 +1,3 @@
+# Preserve exact bytes for the migration package.
+# The package ships SHA-256 checksums, so Git must not rewrite line endings.
+* -text
