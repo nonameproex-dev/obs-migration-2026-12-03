@@ -1,0 +1,11 @@
+{
+  "x": 0.5,
+  "y": 0.5,
+  "size": 0.42,
+  "roam": false,
+  "visible": true,
+  "speed": 1.0,
+  "pose_manual": false,
+  "auto_actions": true,
+  "pose": {}
+}

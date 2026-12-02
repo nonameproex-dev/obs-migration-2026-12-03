@@ -1,0 +1,12 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NONAME · Hamster Stage</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;font-family:'Malgun Gothic',sans-serif}
+#stage{position:absolute;width:720px;height:1280px;transform-origin:0 0;overflow:hidden;color:#fff7e8}canvas{position:absolute;inset:0;pointer-events:none}
+#bubble{position:absolute;width:410px;padding:18px 23px 22px;background:linear-gradient(135deg,#221b20f5,#10121af5);border:2px solid #d5ae70;border-radius:24px;box-shadow:0 6px 22px #0005;opacity:0;transition:opacity .18s;pointer-events:none}
+#bubble.show{opacity:1}header{font-size:15px;color:#dfbd85;letter-spacing:2px;font-weight:bold;margin-bottom:10px}header span{margin-left:9px;font-size:11px;letter-spacing:0;border:1px solid #8c714d;padding:3px 6px;border-radius:5px}#text{font-size:26px;line-height:1.48;font-weight:bold;overflow-wrap:anywhere;white-space:pre-wrap}
+#missing{position:absolute;border:2px dashed #b38c58;border-radius:35px;background:#13141bcc;text-align:center;padding:25px 12px;font-size:17px;line-height:1.5;color:#e3c292;pointer-events:none}
+#spark{position:absolute;font-size:34px;pointer-events:none;filter:drop-shadow(0 3px 3px #0004)}
+#debug{display:none;position:absolute;left:12px;top:12px;padding:8px;background:#10121bd9;border-radius:8px;font-size:13px;color:#e7c58c;max-width:680px}
+.grid #stage{background:radial-gradient(ellipse at 50% 35%,#302c43,#13151e);outline:2px solid #8e754e}.grid #debug{display:block}
+</style><div id="stage"><div id="missing">햄스터 모델<br>연결 대기</div><div id="spark"></div><div id="bubble"><header>NONAME <span>AI 햄스터</span></header><div id="text"></div></div><div id="debug">연결 중…</div></div>
+<script>window.__CONTROL_TOKEN='__TOKEN__';</script><script src="/vendor/live2dcubismcore.min.js"></script><script src="/vendor/pixi.min.js"></script><script src="/vendor/cubism4.min.js"></script><script src="/motion.js?v=human-v4"></script><script src="/actor.js?v=human-v4"></script></html>

@@ -1,0 +1,71 @@
+HUMAN-LIKE AUTONOMOUS AI — 설계 확정 V4
+작성일: 2026-12-02 / 사용자 MASTER DEVELOPMENT SPECIFICATION V1.0에 대한 구현 계획
+
+1. 분석 결과와 유지할 경계
+Python3.12 Tk + stdlib HTTP localhost:18766 + Ollama localhost:11434를 유지한다.
+capture_zepeto의 창/프로세스 확인, 2프레임 중복 방지, OBS720×1280, 원본 모델 파일, 기존17동작을 재사용한다.
+실제 캐릭터는 Producer X Hamster Live2D이다. 3D/옆모습/뒷모습은 보유하지 않았으며 이를 구현했다고 보고하지 않는다.
+기존 문제: 실행당 기억 초기화, 감정 지속 없음, LLM 동시 취소 없음, 모든 직접 채팅 답변, 2초 무한 수다, 마이크 없음.
+
+2. 조사 결정
+SillyTavern: AGPL-3.0, Node/웹앱. persona/컨텍스트 주입 설계만 참고하고 코드를 복사하거나 앱을 설치하지 않는다.
+Open-LLM-VTuber: MIT 코드/별도 Live2D 조건. ASR-VAD-agent 분리와 interrupt 처리 참고. TTS/웹소켓/전체 서버는 도입하지 않는다.
+Mem0: Apache-2.0. scoped memory/upsert/retrieval 설계만 참고. 벡터DB·embedding·추출LLM 추가 호출을 피하고 SQLite로 구현한다.
+Faster Whisper: MIT, CTranslate2/AV/ONNX. multilingual small, CPU int8,4threads,beam1,단일 worker. 실제 STT만 의존한다.
+Silero VAD: MIT. 공식 ONNX,16kHz/512sample/64context,CPU1thread. PyTorch 불필요. VAD는 의미/대상 분류기가 아니다.
+Generative Agents: Apache-2.0. recency+importance+relevance 검색 설계 참고. 시뮬레이터/다중에이전트/추가 reflection 호출 도입 안 함.
+Letta: 현재 main이 letta-code로 안내하고 기존 Python 서버는 archive로 이동함을 확인했다. Apache-2.0 archive의 core/recall/archive 구분만 참고한다.
+원문/선정 소스/라이선스/해시: work/zepeto/research-v4. 연구 코드 외부 복사 없음, ONNX 모델 사용의 MIT 고지 보존.
+공식 faster-whisper 벤치마크의 CPU RAM은 이 PC 측정치가 아니다. 검증 보고서에서 분리한다.
+
+3. 아키텍처
+Mic -> bounded PCM queue -> Silero VAD -> endpointer -> FasterWhisper -> Perception event
+ZEPETO OCR -> 기존 Detector -> Perception event
+직접 입력/검증된 게임 이벤트 -> Perception event
+Event -> Context/Timing/Intention -> silent nonverbal 또는 single Dialogue request
+Personality + Emotion + Memory + Relationship -> bounded evidence context -> Qwen3.5:4b
+validated structured result -> Quality -> Behavior -> Stage -> 기존 OBS renderer
+모든 인지 모듈을 별도 LLM으로 실행하지 않는다. 한 번의 structured JSON generation으로 의사결정/표현을 만든다.
+
+4. 모듈 계약
+contracts.py: InputEvent(id,kind,speaker,text,source,timestamp,confidence,target,metadata); Decision(respond,text,emotion,intensity,action,gaze,priority,duration,remember).
+personality.py: persona.json 고정 identity/preferences/values/humor/style. 정체성은 매회 LLM으로 생성하지 않는다.
+emotion.py:12감정0..1,실제 시간 기반 decay/회복,사건별 appraisal,sqlite state 저장.
+memory.py: immediate(현재입력),working(상대별 최근),episodic(출처가 있는 사건),semantic(직접 발언 사실),relationship(관계수치),long_term(반복/중요 사건).
+검색은 같은 speaker 범위, Korean token/bigram relevance + recency + importance + affect. 추론한 사실은 확정 기억 금지.
+relationship.py: 친밀/신뢰/편안/관심/최근 상호작용,상대별 저장. 호칭/말투는 관계에 따라 달라진다.
+intention.py: 직접 호명/대화 후속/시청자 호명/게임반응/혼잣말/불완전/소음 구분,중복/쿨다운/침묵 판단.
+dialogue.py: thinking:false,stream:true,JSON schema,context≤4096,one request,취소 토큰/짧은 read poll/최대60초.
+quality.py: 한국어/금지상투어/반복/연속질문/제어문자 검사,기억 근거 없는 과거 주장 억제. 실패 시 꾸민 답변 대신 짧은 비언어 반응/오류 표시.
+cognition.py: 위 모듈 orchestration. 단일 생성 worker,최신 사용자 입력 우선,낮은 우선순위 idle 취소.
+voice.py: 장치 선택/로컬마이크 캡처/VAD/minspeech/hysteresis/endpoint/ASR confidence/noise filter. 원음은 메모리에만 보관,디스크 저장 안 함.
+controller.py: Tk/main-thread options,독립 OCR/음성/생성,취소/에러 상태. 기존 엔드포인트 확장.
+
+5. 데이터/출력 계약
+SQLite data/cognition.sqlite3: memories(id,speaker,kind,text,source,event_id,importance,affect,created,last_access,count,active),relations,turns,states,metrics.
+persona.json: schema_version/identity/likes/dislikes/values/style/interests.
+Decision는 respond:boolean,text:string,emotion:enum,intensity:0..1,action:supported_enum,gaze:enum,priority:0..3,duration:.5..12,remember:boolean만 허용.
+LLM 내부 분석/미검증 JSON은 말풍선에 출력하지 않는다. 스트리밍은 수신/첫토큰 시간/취소에 사용하고 JSON 검증 전 텍스트를 노출하지 않는다.
+비언어 반응은 text 없이 Stage.reaction에 기록. 감정 state는 다음 발언까지도 지속한다.
+
+6. 발언/동시성 정책
+마이크 발화 시작 시 자동 수다와 진행 중 생성 취소. 발화 끝+endpoint silence 후 ASR,동일 화자의 이어진 불완전 발언 병합.
+직접 호명/직접입력은 우선. 방송시청자 대상 발언은 일반적으로 침묵,게임감탄은 주로 표정,혼잣말은 대부분 침묵.
+자율발언은 사용자 발언 중/ASR 중/생성 중/말풍선 재생 중/쿨다운 중 금지. 침묵 시간/감정/관계/최근화제 점수로 선택.
+기본 idle cooldown45초 이상(방송 선택적 자율). 사용자 UI가 이전2초여도 명세 변경에 따라 과도한 호출 방지 최솟값15초 적용.
+상황을 모르는 게임 결과/사용자 행동을 화면만 보고 지어내지 않는다. 마이크/채팅/명시 이벤트가 근거이다.
+게임 화면 자동 인식은 이번 기존창 OCR에 포함되지 않는다. 명시 게임이벤트 API는 실제 이벤트 출처를 표시한다.
+
+7. 자원/운영
+현재PC i5-10400/12논리CPU,16GB RAM,GTX1660SUPER6GB. ASR CPU int8,ONNX CPU1thread,Qwen 기본4B,4096context.
+추가 embedding모델/torch/TTS/벡터DB서버 없음. generation concurrency1,ASR queue2,PCM ring bounded.
+마이크 ON은 현재 세션의 명시 UI 상태. 재시작 자동 녹음은 하지 않는다. OS권한은 사용자 조작을 따른다.
+중지 시 진행요청 취소/마이크닫기/작업기억초기화. 장기기억 삭제는 별도 명시 동작으로 분리.
+
+8. 검증/수용
+실제LLM 한국어12상황,기억재시작/사용자격리/모순/출처/검색,12감정지속/decay,관계별분화,침묵/쿨다운/취소/structured schema를 검증한다.
+VAD 실제모델+무음/잡음+녹음파일 STT,실제 마이크 장치 캡처를 각각 구분한다. 합성신호는 합성테스트로 표시한다.
+실제 사용자의 마이크 한국어 발언은 사용자가 말한 음성으로만 확인했다고 보고한다. 녹음이 없으면 미검증으로 남긴다.
+OBS 실행 heartbeat로 실제 text/nonverbal/state/gaze/intensity 수신 확인. 기존17동작/9표정 회귀검사.
+게임/OBS 동시 실행 프로세스 CPU/RAM/GPU/VRAM sample와 STT/첫토큰/전체응답 latency p50/p95를 기록한다.
+실행하지 않은 기능/장시간 방송/모든 소음환경은 완료라고 보고하지 않는다.

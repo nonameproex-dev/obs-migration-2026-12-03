@@ -1,0 +1,4 @@
+ZEPETO LIVE 설치 파일 (패키지에 포함하지 않음)
+원본 PC: C:\Users\a\Downloads\(Windows)ZEPETO_LIVE_v0.4.36.000.0.zip
+크기: 408,028,440 bytes
+USB/외장하드로 새 PC에 함께 복사한 뒤 압축을 풀어 설치하세요.

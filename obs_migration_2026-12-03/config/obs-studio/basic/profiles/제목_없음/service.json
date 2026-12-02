@@ -1,0 +1,9 @@
+{
+  "type": "rtmp_custom",
+  "settings": {
+    "server": "rtmp://tglc.zepeto.io/ZEPETO_LIVE/",
+    "use_auth": false,
+    "bwtest": false,
+    "key": ""
+  }
+}

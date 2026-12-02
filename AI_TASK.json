@@ -1,0 +1,409 @@
+{
+  "schema": "obs-migration-task/v1",
+  "project": "OBS 33.0.3 NONAME 햄스터 방송 마이그레이션",
+  "generated": "2026-12-03",
+  "language": "ko-KR",
+  "repoRootPlaceholder": "<REPO>",
+  "workspacePlaceholder": "<WORKSPACE>",
+  "targetState": {
+    "obsVersion": "33.0.3",
+    "profile": "제목 없음",
+    "profileDir": "제목_없음",
+    "sceneCollection": "NONAME 햄스터 V3",
+    "currentScene": "게임",
+    "scenes": [
+      { "name": "메인", "items": 11 },
+      { "name": "게임", "items": 3 }
+    ],
+    "sourceCount": 15,
+    "video": {
+      "baseWidth": 720,
+      "baseHeight": 1280,
+      "outputWidth": 720,
+      "outputHeight": 1280,
+      "fps": 30,
+      "colorFormat": "NV12",
+      "colorSpace": "709",
+      "colorRange": "Partial",
+      "scaleType": "bicubic",
+      "renderer": "Direct3D 11"
+    },
+    "stream": {
+      "service": "rtmp_custom",
+      "server": "rtmp://tglc.zepeto.io/ZEPETO_LIVE/",
+      "encoder": "x264",
+      "videoBitrateKbps": 2500,
+      "audioEncoder": "aac",
+      "audioBitrateKbps": 160,
+      "sampleRate": 48000,
+      "channels": 2
+    },
+    "recording": {
+      "quality": "Lossless",
+      "encoder": "x264",
+      "format": "hybrid_mp4",
+      "directory": "%USERPROFILE%\\Videos"
+    },
+    "plugin": {
+      "name": "win-spout",
+      "version": "1.15.0",
+      "path": "%PROGRAMDATA%\\obs-studio\\plugins\\win-spout"
+    },
+    "overlay": {
+      "appRelativePath": "outputs\\ZepetoChatBubble",
+      "runtimeRelativePath": "work\\zepeto",
+      "port": 18766,
+      "stateUrl": "http://127.0.0.1:18766/state",
+      "controlUrl": "http://127.0.0.1:18766/control",
+      "obsUrl": "http://127.0.0.1:18766/overlay?client=obs&v=walk-r2",
+      "ollamaUrl": "http://127.0.0.1:11434",
+      "primaryModel": "qwen3.5:4b",
+      "fallbackModel": "qwen2.5:3b"
+    },
+    "spoutSenders": [
+      "ZEPETO Live #1 - Character",
+      "ZEPETO Live #1 - Chat",
+      "ZEPETO Live #1 - Gesture",
+      "ZEPETO Live #1 - VoiceDonation",
+      "ZEPETO Live #1 - Wishlist"
+    ]
+  },
+  "completionCriteria": [
+    "obs_migration_2026-12-03/verify_checksums.ps1 reports 98/98 OK",
+    "OBS 33.0.3 is installed and obs64.exe ProductVersion is 33.0.3",
+    "Profile 제목 없음 and scene collection NONAME 햄스터 V3 are active",
+    "Scene JSON parses with current_scene=게임, 2 scenes, 15 sources",
+    "Five scene assets exist under %USERPROFILE%\\Downloads\\OBS_Migration_Assets",
+    "win-spout.dll exists under %PROGRAMDATA%\\obs-studio\\plugins\\win-spout",
+    "ZEPETO LIVE produces all five Spout senders",
+    "Overlay responds on http://127.0.0.1:18766/state",
+    "Ollama responds on http://127.0.0.1:11434/api/tags with qwen3.5:4b and qwen2.5:3b",
+    "Roblox window is selected in the 윈도우 캡쳐 source",
+    "A new stream key is entered in OBS (value never printed or committed)",
+    "verify_setup.ps1 exits with code 0"
+  ],
+  "externalBlockers": [
+    {
+      "id": "EXT-1",
+      "name": "ZEPETO LIVE download",
+      "reason": "Official download requires a ZEPETO Studio account login",
+      "action": "User logs in at https://studio.zepeto.me/ko/console/auth/signin?redirect=%2Fconsole%2Fdownload%2F673be8a92b0fec626ea1a500 and downloads (Windows)ZEPETO_LIVE_v0.4.36.000.0.zip",
+      "sizeBytes": 408028440
+    },
+    {
+      "id": "EXT-2",
+      "name": "ZEPETO stream key",
+      "reason": "Old key expired at 2026-11-29 08:26:39 and was removed",
+      "action": "Issue a new key in ZEPETO LIVE and paste it into OBS > Settings > Stream; never commit it"
+    },
+    {
+      "id": "EXT-3",
+      "name": "Overlay runtime",
+      "reason": "9.8 GB new-chat/work/zepeto is too large for the repository",
+      "action": "Copy from the old PC via USB, or rebuild with P5-B steps (Python 3.12.10, requirements-lock-v4.txt, Ollama models)"
+    }
+  ],
+  "phases": [
+    {
+      "id": "P0",
+      "name": "Preflight",
+      "goal": "Confirm repository integrity and placeholders",
+      "tasks": [
+        {
+          "id": "P0-T1",
+          "action": "Clone or extract the repository and count package files",
+          "command": "Get-ChildItem \"<REPO>\\obs_migration_2026-12-03\" -Recurse -File | Measure-Object | Select-Object -ExpandProperty Count",
+          "expected": "99",
+          "required": true
+        },
+        {
+          "id": "P0-T2",
+          "action": "Verify all package checksums",
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"<REPO>\\obs_migration_2026-12-03\\verify_checksums.ps1\"",
+          "expected": "98/98 OK and exit code 0",
+          "required": true
+        },
+        {
+          "id": "P0-T3",
+          "action": "If delivered as ZIP, verify archive hash",
+          "command": "Get-FileHash \"<REPO>\\obs_migration_2026-12-03.zip\" -Algorithm SHA256",
+          "expected": "83E94394D9A808CCD4C635FA8C979EAFD8135013231490EC44FA50535339FCED",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "P1",
+      "name": "Install OBS 33.0.3",
+      "goal": "Exact OBS version for win-spout compatibility",
+      "tasks": [
+        {
+          "id": "P1-T1",
+          "action": "Download and install OBS 33.0.3 x64",
+          "command": "Start-Process \"https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Windows-x64-Installer.exe\"",
+          "expected": "OBS installed at C:\\Program Files\\obs-studio",
+          "required": true,
+          "notes": "Do not install OBS 34 or newer."
+        },
+        {
+          "id": "P1-T2",
+          "action": "Fully close OBS including tray icon",
+          "command": "Get-Process obs64 -ErrorAction SilentlyContinue | Stop-Process -Force",
+          "expected": "No obs64 process",
+          "required": true
+        },
+        {
+          "id": "P1-T3",
+          "action": "Verify OBS product version",
+          "command": "(Get-Item \"$env:ProgramFiles\\obs-studio\\bin\\64bit\\obs64.exe\").VersionInfo.ProductVersion",
+          "expected": "33.0.3",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "name": "Restore OBS configuration",
+      "goal": "Copy config, assets, rewrite paths, install plugin",
+      "tasks": [
+        {
+          "id": "P2-T1",
+          "action": "Run restore script in an elevated PowerShell",
+          "command": "Start-Process powershell -Verb RunAs -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','\"<REPO>\\obs_migration_2026-12-03\\restore_obs.ps1\"'",
+          "expected": "All [OK] steps and exit code 0",
+          "required": true,
+          "notes": "OBS must be closed. Script backs up an existing %APPDATA%\\obs-studio folder automatically."
+        },
+        {
+          "id": "P2-T2",
+          "action": "Verify profile and scene collection selection",
+          "command": "Select-String -Path \"$env:APPDATA\\obs-studio\\user.ini\" -Pattern '^Profile=','^SceneCollection='",
+          "expected": "Profile=제목 없음 and SceneCollection=NONAME 햄스터 V3",
+          "required": true
+        },
+        {
+          "id": "P2-T3",
+          "action": "Verify five assets were copied",
+          "command": "Get-ChildItem \"$env:USERPROFILE\\Downloads\\OBS_Migration_Assets\" -File | Measure-Object | Select-Object -ExpandProperty Count",
+          "expected": "5",
+          "required": true
+        },
+        {
+          "id": "P2-T4",
+          "action": "Verify scene JSON integrity",
+          "command": "$j = Get-Content \"$env:APPDATA\\obs-studio\\basic\\scenes\\NONAME_햄스터_V3.json\" -Raw -Encoding utf8 | ConvertFrom-Json; \"$($j.current_scene)|$(@($j.sources).Count)|$(@($j.sources | Where-Object id -eq 'scene').Count)\"",
+          "expected": "게임|15|2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "name": "Verify win-spout plugin",
+      "goal": "Spout2 sources available in OBS",
+      "tasks": [
+        {
+          "id": "P3-T1",
+          "action": "Check plugin DLL",
+          "command": "Test-Path \"$env:PROGRAMDATA\\obs-studio\\plugins\\win-spout\\win-spout.dll\"",
+          "expected": "True",
+          "required": true
+        },
+        {
+          "id": "P3-T2",
+          "action": "Install plugin manually if missing",
+          "command": "Start-Process -Verb RunAs -FilePath \"<REPO>\\obs_migration_2026-12-03\\installers\\OBS_Spout2_Plugin_Install_v1.15.0.exe\"",
+          "expected": "Installer completes and win-spout.dll exists",
+          "required": false
+        },
+        {
+          "id": "P3-T3",
+          "action": "Restart OBS and confirm Spout2 캡쳐 appears in Add Source",
+          "expected": "Spout2 캡쳐 and Spout2 필터 available",
+          "required": true,
+          "manual": true
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "name": "ZEPETO LIVE and Spout senders",
+      "goal": "Five Spout outputs feeding OBS",
+      "tasks": [
+        {
+          "id": "P4-T1",
+          "action": "Install ZEPETO LIVE 0.4.36.000.0",
+          "expected": "ZEPETO LIVE installed",
+          "required": true,
+          "manual": true,
+          "blockedBy": ["EXT-1"],
+          "notes": "Download requires ZEPETO account login."
+        },
+        {
+          "id": "P4-T2",
+          "action": "Log in and start a ZEPETO LIVE broadcast",
+          "expected": "Five Spout senders exist",
+          "required": true,
+          "manual": true,
+          "blockedBy": ["EXT-1"]
+        },
+        {
+          "id": "P4-T3",
+          "action": "Confirm OBS Spout sources show live video",
+          "expected": "Character/Chat/Gesture/VoiceDonation/Wishlist sources are not red or blank",
+          "required": true,
+          "manual": true,
+          "notes": "If names differ, reselect the sender in each source's properties."
+        }
+      ]
+    },
+    {
+      "id": "P5",
+      "name": "Overlay runtime",
+      "goal": "Hamster bubble app and local LLM running",
+      "tasks": [
+        {
+          "id": "P5-T1",
+          "action": "Create workspace layout",
+          "command": "New-Item -ItemType Directory -Force \"<WORKSPACE>\\outputs\\ZepetoChatBubble\" | Out-Null; New-Item -ItemType Directory -Force \"<WORKSPACE>\\work\\zepeto\" | Out-Null; Copy-Item \"<REPO>\\obs_migration_2026-12-03\\overlay_app\\ZepetoChatBubble\\*\" \"<WORKSPACE>\\outputs\\ZepetoChatBubble\" -Recurse -Force",
+          "expected": "outputs\\ZepetoChatBubble and work\\zepeto exist",
+          "required": true
+        },
+        {
+          "id": "P5-T2",
+          "action": "Copy runtime from old PC (recommended) or rebuild",
+          "command": "robocopy \"<OLD_PC_WORKSPACE>\\work\\zepeto\" \"<WORKSPACE>\\work\\zepeto\" /E /R:2 /W:2",
+          "expected": "venv, ollama, models, voice-models present",
+          "required": true,
+          "blockedBy": ["EXT-3"],
+          "notes": "Rebuild path: install Python 3.12.10, run setup_overlay_venv.ps1, extract Ollama, pull qwen models."
+        },
+        {
+          "id": "P5-T3",
+          "action": "Recreate venv if Python path differs",
+          "command": "cd \"<WORKSPACE>\\outputs\\ZepetoChatBubble\"; powershell -NoProfile -ExecutionPolicy Bypass -File .\\setup_overlay_venv.ps1",
+          "expected": "venv created and requirements installed",
+          "required": false,
+          "notes": "Requires internet."
+        },
+        {
+          "id": "P5-T4",
+          "action": "Launch overlay",
+          "command": "Start-Process \"<WORKSPACE>\\outputs\\ZepetoChatBubble\\실행.vbs\"",
+          "expected": "Control window opens",
+          "required": true
+        },
+        {
+          "id": "P5-T5",
+          "action": "Verify overlay state endpoint",
+          "command": "Invoke-RestMethod http://127.0.0.1:18766/state",
+          "expected": "HTTP 200 JSON",
+          "required": true
+        },
+        {
+          "id": "P5-T6",
+          "action": "Verify Ollama and models",
+          "command": "Invoke-RestMethod http://127.0.0.1:11434/api/tags",
+          "expected": "models include qwen3.5:4b and qwen2.5:3b",
+          "required": false,
+          "notes": "Required for LLM speech bubbles; overlay visuals still work without it."
+        },
+        {
+          "id": "P5-T7",
+          "action": "Verify OBS browser source URL",
+          "command": "Select-String -Path \"$env:APPDATA\\obs-studio\\basic\\scenes\\NONAME_햄스터_V3.json\" -Pattern '127.0.0.1:18766'",
+          "expected": "http://127.0.0.1:18766/overlay?client=obs&v=walk-r2",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "P6",
+      "name": "Roblox window capture",
+      "goal": "Game scene captures Roblox",
+      "tasks": [
+        {
+          "id": "P6-T1",
+          "action": "Install and launch Roblox",
+          "command": "Start-Process \"https://www.roblox.com/download\"",
+          "expected": "Roblox installed and running",
+          "required": true
+        },
+        {
+          "id": "P6-T2",
+          "action": "Reselect Roblox window in the 윈도우 캡쳐 source",
+          "expected": "Game scene shows Roblox",
+          "required": true,
+          "manual": true,
+          "notes": "Scene 게임 > source 윈도우 캡쳐 > properties > select Roblox; use Windows 10/11 capture method. Run OBS and Roblox at the same elevation."
+        }
+      ]
+    },
+    {
+      "id": "P7",
+      "name": "Stream key and output",
+      "goal": "Broadcast to ZEPETO RTMP",
+      "tasks": [
+        {
+          "id": "P7-T1",
+          "action": "Issue a new stream key in ZEPETO LIVE",
+          "expected": "New key available",
+          "required": true,
+          "manual": true,
+          "blockedBy": ["EXT-2"]
+        },
+        {
+          "id": "P7-T2",
+          "action": "Enter key in OBS Settings > Stream",
+          "expected": "service=rtmp_custom, server=rtmp://tglc.zepeto.io/ZEPETO_LIVE/, key non-empty",
+          "required": true,
+          "manual": true,
+          "notes": "Never print, log, screenshot, or commit the key."
+        },
+        {
+          "id": "P7-T3",
+          "action": "Confirm output settings",
+          "command": "Select-String -Path \"$env:APPDATA\\obs-studio\\basic\\profiles\\제목_없음\\basic.ini\" -Pattern 'VBitrate=','ABitrate=','StreamEncoder=','RecFormat2='",
+          "expected": "VBitrate=2500, ABitrate=160, StreamEncoder=x264, RecFormat2=hybrid_mp4",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "P8",
+      "name": "End-to-end verification",
+      "goal": "Prove the whole setup works",
+      "tasks": [
+        {
+          "id": "P8-T1",
+          "action": "Run automated verification",
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"<REPO>\\verify_setup.ps1\" -RequireStreamKey",
+          "expected": "exit code 0; no FAIL",
+          "required": true
+        },
+        {
+          "id": "P8-T2",
+          "action": "Record 10 seconds in OBS",
+          "expected": "hybrid_mp4 file appears in %USERPROFILE%\\Videos",
+          "required": true,
+          "manual": true
+        },
+        {
+          "id": "P8-T3",
+          "action": "Start stream and confirm ZEPETO LIVE receives video and audio",
+          "expected": "Live preview shows hamster overlay, game capture, and Spout sources",
+          "required": true,
+          "manual": true
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not upgrade OBS beyond 33.0.3",
+    "Do not commit stream keys or WebSocket passwords",
+    "Do not publish the repository publicly; it contains personal assets and chat memory",
+    "Do not reuse the expired stream key",
+    "Do not run restore_obs.ps1 while OBS is running",
+    "Keep the relative layout <WORKSPACE>\\outputs\\ZepetoChatBubble and <WORKSPACE>\\work\\zepeto"
+  ]
+}

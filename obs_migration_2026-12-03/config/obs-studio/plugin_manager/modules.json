@@ -1,0 +1,18 @@
+[
+    {
+        "display_name": "win-spout",
+        "enabled": true,
+        "encoders": [],
+        "id": "",
+        "module_name": "win-spout",
+        "outputs": [
+            "spout_output"
+        ],
+        "services": [],
+        "sources": [
+            "spout_capture",
+            "win_spout_filter"
+        ],
+        "version": ""
+    }
+]

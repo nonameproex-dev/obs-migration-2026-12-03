@@ -1,0 +1,4 @@
+# local-only artifacts
+*.zip
+*.log
+obs-studio.backup-*/

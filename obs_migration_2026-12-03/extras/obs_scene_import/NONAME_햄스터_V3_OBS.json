@@ -1,0 +1,1372 @@
+{
+  "DesktopAudioDevice1": {
+    "balance": 0.5,
+    "deinterlace_field_order": 0,
+    "deinterlace_mode": 0,
+    "enabled": true,
+    "flags": 0,
+    "hotkeys": {
+      "libobs.monitor-off": [],
+      "libobs.monitor-on": [],
+      "libobs.mute": [],
+      "libobs.push-to-mute": [],
+      "libobs.push-to-talk": [],
+      "libobs.unmute": []
+    },
+    "id": "wasapi_output_capture",
+    "mixers": 255,
+    "monitoring_enabled": false,
+    "monitoring_type": 0,
+    "muted": false,
+    "name": "데스크탑 오디오",
+    "prev_ver": 553648131,
+    "private_settings": {},
+    "push-to-mute": false,
+    "push-to-mute-delay": 0,
+    "push-to-talk": false,
+    "push-to-talk-delay": 0,
+    "settings": {
+      "device_id": "default"
+    },
+    "sync": 0,
+    "uuid": "93496a9f-8ac7-414e-91ff-c783f3070172",
+    "versioned_id": "wasapi_output_capture",
+    "volume": 1
+  },
+  "canvases": [],
+  "current_program_scene": "게임",
+  "current_scene": "게임",
+  "current_transition": "서서히 사라지기",
+  "groups": [],
+  "modules": {
+    "auto-scene-switcher": {
+      "active": false,
+      "interval": 300,
+      "non_matching_scene": "",
+      "switch_if_not_matching": false,
+      "switches": []
+    },
+    "captions": {
+      "enabled": false,
+      "lang_id": 1042,
+      "provider": "mssapi",
+      "source": ""
+    },
+    "output-timer": {
+      "autoStartRecordTimer": false,
+      "autoStartStreamTimer": false,
+      "pauseRecordTimer": true,
+      "recordTimerHours": 0,
+      "recordTimerMinutes": 0,
+      "recordTimerSeconds": 30,
+      "streamTimerHours": 0,
+      "streamTimerMinutes": 0,
+      "streamTimerSeconds": 30
+    },
+    "scripts-tool": []
+  },
+  "name": "NONAME 햄스터 V3",
+  "preview_locked": false,
+  "quick_transitions": [
+    {
+      "duration": 300,
+      "fade_to_black": false,
+      "hotkeys": [],
+      "id": 1,
+      "name": "자르기"
+    },
+    {
+      "duration": 300,
+      "fade_to_black": false,
+      "hotkeys": [],
+      "id": 2,
+      "name": "서서히 사라지기"
+    },
+    {
+      "duration": 300,
+      "fade_to_black": true,
+      "hotkeys": [],
+      "id": 3,
+      "name": "서서히 사라지기"
+    }
+  ],
+  "resolution": {
+    "x": 720,
+    "y": 1280
+  },
+  "saved_projectors": [],
+  "scaling_enabled": false,
+  "scaling_level": -13,
+  "scaling_off_x": 0,
+  "scaling_off_y": 0,
+  "scene_order": [
+    {
+      "name": "메인"
+    },
+    {
+      "name": "게임"
+    }
+  ],
+  "sources": [
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {},
+      "id": "spout_capture",
+      "mixers": 0,
+      "monitoring_enabled": false,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "Spout2 캐릭터",
+      "prev_ver": 553648131,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "compositemode": 3,
+        "spoutsenders": "ZEPETO Live #1 - Character",
+        "tickspeedlimit": 1
+      },
+      "sync": 0,
+      "uuid": "5e312463-f4d6-4a28-bd47-c791480dd8ef",
+      "versioned_id": "spout_capture",
+      "volume": 1
+    },
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {},
+      "id": "spout_capture",
+      "mixers": 0,
+      "monitoring_enabled": false,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "Spout2 채팅창",
+      "prev_ver": 553648131,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "spoutsenders": "ZEPETO Live #1 - Chat"
+      },
+      "sync": 0,
+      "uuid": "22c972cd-d729-4bd6-b67f-a50077f719b5",
+      "versioned_id": "spout_capture",
+      "volume": 1
+    },
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {},
+      "id": "spout_capture",
+      "mixers": 0,
+      "monitoring_enabled": false,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "Spout2 재스처",
+      "prev_ver": 553648131,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "spoutsenders": "ZEPETO Live #1 - Gesture"
+      },
+      "sync": 0,
+      "uuid": "0b98e45f-d4ba-4a50-b698-e286e3f46899",
+      "versioned_id": "spout_capture",
+      "volume": 1
+    },
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {},
+      "id": "spout_capture",
+      "mixers": 0,
+      "monitoring_enabled": false,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "Spout2 보이스",
+      "prev_ver": 553648131,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "spoutsenders": "ZEPETO Live #1 - VoiceDonation"
+      },
+      "sync": 0,
+      "uuid": "ed7f87cc-930c-4d06-89b4-630d26bd53a2",
+      "versioned_id": "spout_capture",
+      "volume": 1
+    },
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {},
+      "id": "spout_capture",
+      "mixers": 0,
+      "monitoring_enabled": false,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "Spout2 위시리스트",
+      "prev_ver": 553648131,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "spoutsenders": "ZEPETO Live #1 - Wishlist"
+      },
+      "sync": 0,
+      "uuid": "5240eece-3e4a-4c64-aa15-70e575ae53a4",
+      "versioned_id": "spout_capture",
+      "volume": 1
+    },
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {},
+      "id": "image_source",
+      "mixers": 0,
+      "monitoring_enabled": false,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "테두리",
+      "prev_ver": 553648131,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "file": "C:/Users/a/Downloads/be48fdd7-358f-434b-aa3b-0c0f9ebc76c4.png"
+      },
+      "sync": 0,
+      "uuid": "d7d7d33a-fb06-4589-a29e-5feb089fdb03",
+      "versioned_id": "image_source",
+      "volume": 1
+    },
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {},
+      "id": "image_source",
+      "mixers": 0,
+      "monitoring_enabled": false,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "배경",
+      "prev_ver": 553648131,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "file": "C:/Users/a/Downloads/달빛 아래의 고요한 서재.png"
+      },
+      "sync": 0,
+      "uuid": "35383907-8324-4f51-be80-4a8fa4021820",
+      "versioned_id": "image_source",
+      "volume": 1
+    },
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {},
+      "id": "image_source",
+      "mixers": 0,
+      "monitoring_enabled": false,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "4f715888-61c6-45df-bd88-01604a9567e9.png",
+      "prev_ver": 553648131,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "file": "C:/Users/a/Downloads/4f715888-61c6-45df-bd88-01604a9567e9.png"
+      },
+      "sync": 0,
+      "uuid": "9ab8f7dd-f543-4df3-a195-7dbba2647031",
+      "versioned_id": "image_source",
+      "volume": 1
+    },
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {
+        "MediaSource.Pause": [],
+        "MediaSource.Play": [],
+        "MediaSource.Restart": [],
+        "MediaSource.Stop": [],
+        "libobs.monitor-off": [],
+        "libobs.monitor-on": [],
+        "libobs.mute": [],
+        "libobs.push-to-mute": [],
+        "libobs.push-to-talk": [],
+        "libobs.unmute": []
+      },
+      "id": "ffmpeg_source",
+      "mixers": 255,
+      "monitoring_enabled": false,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "hologram_transparent.webm",
+      "prev_ver": 553648131,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "local_file": "C:/Users/a/Downloads/hologram_transparent.webm",
+        "looping": true,
+        "speed_percent": 200
+      },
+      "sync": 0,
+      "uuid": "85413e53-0d0e-467e-8004-803a31ead420",
+      "versioned_id": "ffmpeg_source",
+      "volume": 1
+    },
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {
+        "MediaSource.Pause": [],
+        "MediaSource.Play": [],
+        "MediaSource.Restart": [],
+        "MediaSource.Stop": [],
+        "libobs.monitor-off": [],
+        "libobs.monitor-on": [],
+        "libobs.mute": [],
+        "libobs.push-to-mute": [],
+        "libobs.push-to-talk": [],
+        "libobs.unmute": []
+      },
+      "id": "ffmpeg_source",
+      "mixers": 255,
+      "monitoring_enabled": false,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "미디어",
+      "prev_ver": 553648131,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {},
+      "sync": 0,
+      "uuid": "6f75c976-7d29-4c17-8102-6087e93e985f",
+      "versioned_id": "ffmpeg_source",
+      "volume": 1
+    },
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {
+        "MediaSource.Pause": [],
+        "MediaSource.Play": [],
+        "MediaSource.Restart": [],
+        "MediaSource.Stop": [],
+        "libobs.monitor-off": [],
+        "libobs.monitor-on": [],
+        "libobs.mute": [],
+        "libobs.push-to-mute": [],
+        "libobs.push-to-talk": [],
+        "libobs.unmute": []
+      },
+      "id": "ffmpeg_source",
+      "mixers": 255,
+      "monitoring_enabled": false,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "stream_room_motion.mp4",
+      "prev_ver": 553648131,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "local_file": "C:/Users/a/Downloads/stream_room_motion.mp4",
+        "looping": true
+      },
+      "sync": 0,
+      "uuid": "66bf9756-8e94-4a74-b9b1-635a414408bb",
+      "versioned_id": "ffmpeg_source",
+      "volume": 1
+    },
+    {
+      "balance": 0.5,
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {
+        "libobs.monitor-off": [],
+        "libobs.monitor-on": [],
+        "libobs.mute": [],
+        "libobs.push-to-mute": [],
+        "libobs.push-to-talk": [],
+        "libobs.unmute": []
+      },
+      "id": "window_capture",
+      "mixers": 255,
+      "monitoring_enabled": false,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "윈도우 캡쳐",
+      "prev_ver": 553648131,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "method": 2,
+        "window": "Roblox:WINDOWSCLIENT:RobloxPlayerBeta.exe"
+      },
+      "sync": 0,
+      "uuid": "5844f60b-c300-4052-b223-92597eb0b57c",
+      "versioned_id": "window_capture",
+      "volume": 1
+    },
+    {
+      "balance": 0.5,
+      "canvas_uuid": "6c69626f-6273-4c00-9d88-c5136d61696e",
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {
+        "OBSBasic.SelectScene": [],
+        "libobs.hide_scene_item.13": [],
+        "libobs.hide_scene_item.14": [],
+        "libobs.hide_scene_item.15": [],
+        "libobs.hide_scene_item.22": [],
+        "libobs.hide_scene_item.28": [],
+        "libobs.hide_scene_item.3": [],
+        "libobs.hide_scene_item.4": [],
+        "libobs.hide_scene_item.5": [],
+        "libobs.hide_scene_item.6": [],
+        "libobs.hide_scene_item.7": [],
+        "libobs.show_scene_item.13": [],
+        "libobs.show_scene_item.14": [],
+        "libobs.show_scene_item.15": [],
+        "libobs.show_scene_item.22": [],
+        "libobs.show_scene_item.28": [],
+        "libobs.show_scene_item.3": [],
+        "libobs.show_scene_item.4": [],
+        "libobs.show_scene_item.5": [],
+        "libobs.show_scene_item.6": [],
+        "libobs.show_scene_item.7": []
+      },
+      "id": "scene",
+      "mixers": 0,
+      "monitoring_enabled": false,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "메인",
+      "prev_ver": 553648131,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "custom_size": false,
+        "id_counter": 30,
+        "items": [
+          {
+            "align": 5,
+            "blend_method": "default",
+            "blend_type": "normal",
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_type": 0,
+            "crop_bottom": 231,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 213,
+            "group_item_backup": false,
+            "hide_transition": {
+              "duration": 300
+            },
+            "id": 4,
+            "locked": false,
+            "name": "Spout2 채팅창",
+            "pos": {
+              "x": 0,
+              "y": 44
+            },
+            "pos_rel": {
+              "x": -0.5625,
+              "y": -0.9312499761581421
+            },
+            "private_settings": {},
+            "rot": 0,
+            "scale": {
+              "x": 0.9113923907279968,
+              "y": 0.9115044474601746
+            },
+            "scale_filter": "disable",
+            "scale_ref": {
+              "x": 720,
+              "y": 1280
+            },
+            "scale_rel": {
+              "x": 0.9113923907279968,
+              "y": 0.9115044474601746
+            },
+            "show_transition": {
+              "duration": 300
+            },
+            "source_uuid": "22c972cd-d729-4bd6-b67f-a50077f719b5",
+            "visible": false
+          },
+          {
+            "align": 5,
+            "blend_method": "default",
+            "blend_type": "normal",
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_type": 0,
+            "crop_bottom": 0,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "hide_transition": {
+              "duration": 300
+            },
+            "id": 5,
+            "locked": false,
+            "name": "Spout2 재스처",
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": -0.5625,
+              "y": -1
+            },
+            "private_settings": {},
+            "rot": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "scale_filter": "disable",
+            "scale_ref": {
+              "x": 720,
+              "y": 1280
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "show_transition": {
+              "duration": 300
+            },
+            "source_uuid": "0b98e45f-d4ba-4a50-b698-e286e3f46899",
+            "visible": true
+          },
+          {
+            "align": 5,
+            "blend_method": "default",
+            "blend_type": "normal",
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_type": 0,
+            "crop_bottom": 0,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "hide_transition": {
+              "duration": 300
+            },
+            "id": 6,
+            "locked": false,
+            "name": "Spout2 보이스",
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": -0.5625,
+              "y": -1
+            },
+            "private_settings": {},
+            "rot": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "scale_filter": "disable",
+            "scale_ref": {
+              "x": 720,
+              "y": 1280
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "show_transition": {
+              "duration": 300
+            },
+            "source_uuid": "ed7f87cc-930c-4d06-89b4-630d26bd53a2",
+            "visible": true
+          },
+          {
+            "align": 5,
+            "blend_method": "default",
+            "blend_type": "normal",
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_type": 0,
+            "crop_bottom": 0,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "hide_transition": {
+              "duration": 300
+            },
+            "id": 7,
+            "locked": false,
+            "name": "Spout2 위시리스트",
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": -0.5625,
+              "y": -1
+            },
+            "private_settings": {},
+            "rot": 0,
+            "scale": {
+              "x": 0.7376543283462524,
+              "y": 0.737500011920929
+            },
+            "scale_filter": "disable",
+            "scale_ref": {
+              "x": 720,
+              "y": 1280
+            },
+            "scale_rel": {
+              "x": 0.7376543283462524,
+              "y": 0.737500011920929
+            },
+            "show_transition": {
+              "duration": 300
+            },
+            "source_uuid": "5240eece-3e4a-4c64-aa15-70e575ae53a4",
+            "visible": true
+          },
+          {
+            "align": 5,
+            "blend_method": "default",
+            "blend_type": "normal",
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_type": 0,
+            "crop_bottom": 0,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "hide_transition": {
+              "duration": 0
+            },
+            "id": 14,
+            "locked": true,
+            "name": "배경",
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": -0.5625,
+              "y": -1
+            },
+            "private_settings": {},
+            "rot": 0,
+            "scale": {
+              "x": 0.7651434540748596,
+              "y": 0.7649521827697754
+            },
+            "scale_filter": "disable",
+            "scale_ref": {
+              "x": 720,
+              "y": 1280
+            },
+            "scale_rel": {
+              "x": 0.7651434540748596,
+              "y": 0.7649521827697754
+            },
+            "show_transition": {
+              "duration": 0
+            },
+            "source_uuid": "35383907-8324-4f51-be80-4a8fa4021820",
+            "visible": true
+          },
+          {
+            "align": 5,
+            "blend_method": "default",
+            "blend_type": "normal",
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_type": 0,
+            "crop_bottom": 0,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "hide_transition": {
+              "duration": 300
+            },
+            "id": 3,
+            "locked": true,
+            "name": "Spout2 캐릭터",
+            "pos": {
+              "x": -273,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": -0.989062488079071,
+              "y": -1
+            },
+            "private_settings": {},
+            "rot": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "scale_filter": "disable",
+            "scale_ref": {
+              "x": 720,
+              "y": 1280
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "show_transition": {
+              "duration": 300
+            },
+            "source_uuid": "5e312463-f4d6-4a28-bd47-c791480dd8ef",
+            "visible": true
+          },
+          {
+            "align": 5,
+            "blend_method": "default",
+            "blend_type": "normal",
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_type": 0,
+            "crop_bottom": 35,
+            "crop_left": 0,
+            "crop_right": 9,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "hide_transition": {
+              "duration": 0
+            },
+            "id": 13,
+            "locked": true,
+            "name": "테두리",
+            "pos": {
+              "x": -16,
+              "y": -19
+            },
+            "pos_rel": {
+              "x": -0.5874999761581421,
+              "y": -1.029687523841858
+            },
+            "private_settings": {},
+            "rot": 0,
+            "scale": {
+              "x": 0.8040904402732849,
+              "y": 0.8038976788520813
+            },
+            "scale_filter": "disable",
+            "scale_ref": {
+              "x": 720,
+              "y": 1280
+            },
+            "scale_rel": {
+              "x": 0.8040904402732849,
+              "y": 0.8038976788520813
+            },
+            "show_transition": {
+              "duration": 0
+            },
+            "source_uuid": "d7d7d33a-fb06-4589-a29e-5feb089fdb03",
+            "visible": true
+          },
+          {
+            "align": 5,
+            "blend_method": "default",
+            "blend_type": "normal",
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_type": 0,
+            "crop_bottom": 0,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "hide_transition": {
+              "duration": 0
+            },
+            "id": 15,
+            "locked": false,
+            "name": "4f715888-61c6-45df-bd88-01604a9567e9.png",
+            "pos": {
+              "x": 29,
+              "y": 1080
+            },
+            "pos_rel": {
+              "x": -0.5171874761581421,
+              "y": 0.6875
+            },
+            "private_settings": {},
+            "rot": 0,
+            "scale": {
+              "x": 0.304788202047348,
+              "y": 0.3052486181259155
+            },
+            "scale_filter": "disable",
+            "scale_ref": {
+              "x": 720,
+              "y": 1280
+            },
+            "scale_rel": {
+              "x": 0.304788202047348,
+              "y": 0.3052486181259155
+            },
+            "show_transition": {
+              "duration": 0
+            },
+            "source_uuid": "9ab8f7dd-f543-4df3-a195-7dbba2647031",
+            "visible": true
+          },
+          {
+            "align": 5,
+            "blend_method": "default",
+            "blend_type": "normal",
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_type": 0,
+            "crop_bottom": 0,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "hide_transition": {
+              "duration": 0
+            },
+            "id": 22,
+            "locked": false,
+            "name": "hologram_transparent.webm",
+            "pos": {
+              "x": -46,
+              "y": 149
+            },
+            "pos_rel": {
+              "x": -0.6343749761581421,
+              "y": -0.7671874761581421
+            },
+            "private_settings": {},
+            "rot": 0,
+            "scale": {
+              "x": 0.1067708358168602,
+              "y": 0.10694444179534912
+            },
+            "scale_filter": "disable",
+            "scale_ref": {
+              "x": 720,
+              "y": 1280
+            },
+            "scale_rel": {
+              "x": 0.1067708358168602,
+              "y": 0.10694444179534912
+            },
+            "show_transition": {
+              "duration": 0
+            },
+            "source_uuid": "85413e53-0d0e-467e-8004-803a31ead420",
+            "visible": true
+          },
+          {
+            "align": 5,
+            "blend_method": "default",
+            "blend_type": "normal",
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_type": 0,
+            "crop_bottom": 0,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "hide_transition": {
+              "duration": 300
+            },
+            "id": 28,
+            "locked": false,
+            "name": "미디어",
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": -0.5625,
+              "y": -1
+            },
+            "private_settings": {},
+            "rot": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "scale_filter": "disable",
+            "scale_ref": {
+              "x": 720,
+              "y": 1280
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "show_transition": {
+              "duration": 300
+            },
+            "source_uuid": "6f75c976-7d29-4c17-8102-6087e93e985f",
+            "visible": true
+          },
+          {
+            "align": 5,
+            "blend_method": "default",
+            "blend_type": "normal",
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_type": 0,
+            "crop_bottom": 0,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "hide_transition": {
+              "duration": 300
+            },
+            "id": 30,
+            "locked": true,
+            "name": "NONAME AI 햄스터 + 말풍선",
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": -0.5625,
+              "y": -1
+            },
+            "private_settings": {},
+            "rot": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "scale_filter": "disable",
+            "scale_ref": {
+              "x": 720,
+              "y": 1280
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "show_transition": {
+              "duration": 300
+            },
+            "source_uuid": "565935a7-24cd-474d-982c-067866d2cc81",
+            "visible": true
+          }
+        ]
+      },
+      "sync": 0,
+      "uuid": "84bd6455-a2d1-40f3-9f6c-059d080823a4",
+      "versioned_id": "scene",
+      "volume": 1
+    },
+    {
+      "balance": 0.5,
+      "canvas_uuid": "6c69626f-6273-4c00-9d88-c5136d61696e",
+      "deinterlace_field_order": 0,
+      "deinterlace_mode": 0,
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {
+        "OBSBasic.SelectScene": [],
+        "libobs.hide_scene_item.3": [],
+        "libobs.hide_scene_item.4": [],
+        "libobs.show_scene_item.3": [],
+        "libobs.show_scene_item.4": []
+      },
+      "id": "scene",
+      "mixers": 0,
+      "monitoring_enabled": false,
+      "monitoring_type": 0,
+      "muted": false,
+      "name": "게임",
+      "prev_ver": 553648131,
+      "private_settings": {},
+      "push-to-mute": false,
+      "push-to-mute-delay": 0,
+      "push-to-talk": false,
+      "push-to-talk-delay": 0,
+      "settings": {
+        "custom_size": false,
+        "id_counter": 5,
+        "items": [
+          {
+            "align": 5,
+            "blend_method": "default",
+            "blend_type": "normal",
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_type": 0,
+            "crop_bottom": 0,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "hide_transition": {
+              "duration": 0
+            },
+            "id": 3,
+            "locked": false,
+            "name": "stream_room_motion.mp4",
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": -0.5625,
+              "y": -1
+            },
+            "private_settings": {},
+            "rot": 0,
+            "scale": {
+              "x": 1.4637097120285034,
+              "y": 1.4629629850387573
+            },
+            "scale_filter": "disable",
+            "scale_ref": {
+              "x": 720,
+              "y": 1280
+            },
+            "scale_rel": {
+              "x": 1.4637097120285034,
+              "y": 1.4629629850387573
+            },
+            "show_transition": {
+              "duration": 0
+            },
+            "source_uuid": "66bf9756-8e94-4a74-b9b1-635a414408bb",
+            "visible": true
+          },
+          {
+            "align": 5,
+            "blend_method": "default",
+            "blend_type": "normal",
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_type": 0,
+            "crop_bottom": 0,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "hide_transition": {
+              "duration": 300
+            },
+            "id": 4,
+            "locked": false,
+            "name": "윈도우 캡쳐",
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": -0.5625,
+              "y": -1
+            },
+            "private_settings": {},
+            "rot": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "scale_filter": "disable",
+            "scale_ref": {
+              "x": 720,
+              "y": 1280
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "show_transition": {
+              "duration": 300
+            },
+            "source_uuid": "5844f60b-c300-4052-b223-92597eb0b57c",
+            "visible": true
+          },
+          {
+            "align": 5,
+            "blend_method": "default",
+            "blend_type": "normal",
+            "bounds": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_align": 0,
+            "bounds_crop": false,
+            "bounds_rel": {
+              "x": 0,
+              "y": 0
+            },
+            "bounds_type": 0,
+            "crop_bottom": 0,
+            "crop_left": 0,
+            "crop_right": 0,
+            "crop_top": 0,
+            "group_item_backup": false,
+            "hide_transition": {
+              "duration": 300
+            },
+            "id": 5,
+            "locked": true,
+            "name": "NONAME AI 햄스터 + 말풍선",
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "pos_rel": {
+              "x": -0.5625,
+              "y": -1
+            },
+            "private_settings": {},
+            "rot": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "scale_filter": "disable",
+            "scale_ref": {
+              "x": 720,
+              "y": 1280
+            },
+            "scale_rel": {
+              "x": 1,
+              "y": 1
+            },
+            "show_transition": {
+              "duration": 300
+            },
+            "source_uuid": "565935a7-24cd-474d-982c-067866d2cc81",
+            "visible": true
+          }
+        ]
+      },
+      "sync": 0,
+      "uuid": "24ce8502-06ba-441f-b6e3-2ecf65958350",
+      "versioned_id": "scene",
+      "volume": 1
+    },
+    {
+      "enabled": true,
+      "flags": 0,
+      "hotkeys": {},
+      "id": "browser_source",
+      "mixers": 0,
+      "muted": true,
+      "name": "NONAME AI 햄스터 + 말풍선",
+      "private_settings": {},
+      "settings": {
+        "css": "body { background-color: rgba(0, 0, 0, 0); margin: 0px; overflow: hidden; }",
+        "fps": 30,
+        "fps_custom": true,
+        "height": 1280,
+        "is_local_file": false,
+        "reroute_audio": false,
+        "restart_when_active": false,
+        "shutdown": false,
+        "url": "http://127.0.0.1:18766/overlay?client=obs&v=walk-r2",
+        "width": 720
+      },
+      "sync": 0,
+      "uuid": "565935a7-24cd-474d-982c-067866d2cc81",
+      "versioned_id": "browser_source",
+      "volume": 0
+    }
+  ],
+  "transition_duration": 300,
+  "transitions": [],
+  "version": 2,
+  "virtual-camera": {
+    "type2": 3
+  }
+}
