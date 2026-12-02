@@ -48,7 +48,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\verify_setup.ps1 -SkipRunt
 | `(Windows)ZEPETO_LIVE_v0.4.36.000.0.zip` | 408 MB | ZEPETO 계정 로그인 후 공식 사이트에서 다운로드 |
 | `new-chat/work/zepeto` 런타임 | 9.8 GB | USB로 복사하거나 `AI_SETUP.md` 5단계로 재구성 |
 | OBS 브라우저 캐시 | 152 MB | 새 PC에서 자동 재생성 |
-| ZIP 아카이브 | 99.8 MB | GitHub Release에 첨부 (선택) |
+| ZIP 아카이브 | 99.8 MB | GitHub Release `v2026.12.03`에 첨부됨 |
 
 ## 보안
 

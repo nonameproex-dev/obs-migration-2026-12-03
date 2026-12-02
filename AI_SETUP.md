@@ -206,7 +206,7 @@ OBS를 재시작하고 소스 추가 목록에 `Spout2 캡쳐`가 보이면 성�
 
 1. ZEPETO LIVE **0.4.36.000.0**을 설치합니다. (공식 사이트 로그인 필요)
 2. ZEPETO 계정으로 로그인합니다.
-3. 방송을 시작합니다. (아직 OBS 송출 전이어도 Spout 송출이 생성됩니다.)
+3. ZEPETO LIVE에서 방송/프리뷰를 시작합니다. (Spout 송출은 ZEPETO LIVE가 방송/프리뷰를 시작할 때 생성됩니다.)
 4. 다음 5개 Spout 송출이 보이는지 확인합니다.
 
 ```
@@ -282,9 +282,19 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\setup_overlay_venv.ps1
 $runtime = "$ws\work\zepeto"
 $env:OLLAMA_MODELS = "$runtime\models"
 $env:OLLAMA_HOST = "127.0.0.1:11434"
+
+# Ollama 서버를 먼저 띄운다 (이미 떠 있으면 건너뛰어도 됨)
+Start-Process -FilePath "$runtime\ollama\ollama.exe" -ArgumentList "serve" -WindowStyle Hidden
+Start-Sleep -Seconds 3
+
 & "$runtime\ollama\ollama.exe" pull qwen3.5:4b
 & "$runtime\ollama\ollama.exe" pull qwen2.5:3b
+
+# 확인
+Invoke-RestMethod http://127.0.0.1:11434/api/tags
 ```
+
+> `ollama serve`가 이미 실행 중이면 새로 띄우지 말고 바로 `pull` 하세요.
 
 5. 음성 모델(선택):
    - `faster-whisper-small` 폴더와 `silero_vad.onnx`를 원본 PC의 `work\zepeto\voice-models`에서 복사하는 것이 가장 확실합니다.
