@@ -59,6 +59,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\verify_setup.ps1 -SkipRunt
 
 ## 무결성
 
-- 패키지 ZIP: `104,662,053` bytes
+- 패키지 ZIP: `104,662,110` bytes
 - SHA-256: `83e94394d9a808ccd4c635fa8c979eafd8135013231490ec44fa50535339fced`
 - 패키지 내부 체크섬: `obs_migration_2026-12-03/checksums.txt` (98개 파일)
